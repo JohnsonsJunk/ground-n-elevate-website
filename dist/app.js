@@ -7,6 +7,6 @@ const services={edible:{title:'Edible Landscapes',copy:'A garden can nourish mor
 const dialog=document.querySelector('#service-dialog');
 document.querySelectorAll('[data-service]').forEach(b=>b.addEventListener('click',()=>{const s=services[b.dataset.service];document.querySelector('#dialog-title').textContent=s.title;document.querySelector('#dialog-copy').textContent=s.copy;dialog.showModal();}));
 document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.dialog-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});});
-document.querySelector('#dialog-contact').addEventListener('click',()=>dialog.close());
-const contact=document.querySelector('#contact-dialog');document.querySelector('#contact-open').addEventListener('click',()=>contact.showModal());document.querySelector('.dialog-dismiss').addEventListener('click',()=>contact.close());
+document.querySelector('#dialog-contact')?.addEventListener('click',()=>dialog.close());
+const contact=document.querySelector('#contact-dialog');document.querySelector('#contact-open')?.addEventListener('click',()=>contact.showModal());document.querySelector('.dialog-dismiss')?.addEventListener('click',()=>contact.close());
 document.querySelector('#year').textContent=new Date().getFullYear();
